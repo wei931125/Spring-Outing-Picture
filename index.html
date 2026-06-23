@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遊春圖</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #efe4da;
+            --text: #472b22;
+            --muted: #6f4335;
+            --frame-dark: #3b231b;
+            --radius: 28px;
+            --max-width: 980px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+
+        .page {
+            width: min(100%, calc(var(--max-width) + 48px));
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 28px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .painting-frame {
+            display: inline-block;
+            padding: 28px;
+            background-color: #fffcf8;
+            border: 15px solid var(--frame-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 16px rgba(0, 0, 0, 0.08),
+                0 32px 60px rgba(30, 20, 18, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .painting-frame:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 20px rgba(0, 0, 0, 0.11),
+                0 40px 72px rgba(30, 20, 18, 0.28);
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: "PMingLiU", "MingLiU", "Songti SC", serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            letter-spacing: 0.18em;
+            font-weight: 700;
+            color: #5a271f;
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #7c553b;
+        }
+
+        .info-panel {
+            margin-top: 38px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 36px rgba(30, 20, 18, 0.1);
+        }
+
+        .info-panel h2,
+        .analysis h2,
+        .summary h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.55rem, 2.7vw, 1.9rem);
+            letter-spacing: 0.08em;
+            color: #5a2d22;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #3d3027;
+        }
+
+        .info-table td {
+            padding: 14px 0;
+            vertical-align: top;
+            border: none;
+        }
+
+        .info-table td:first-child {
+            width: 38%;
+            font-weight: 700;
+            color: #5b4d40;
+        }
+
+        .info-table td:last-child {
+            color: #4c3f35;
+        }
+
+        .analysis {
+            margin-top: 36px;
+            display: grid;
+            gap: 30px;
+        }
+
+        .analysis-block {
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 35px rgba(30, 20, 18, 0.08);
+        }
+
+        .analysis-block .tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #4d2015;
+            color: rgba(240, 233, 227, 0.96);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .analysis-block p {
+            margin: 0 0 18px;
+            color: #3f3430;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .analysis-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary {
+            margin-top: 36px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(242, 234, 228, 0.96);
+            border-left: 6px solid #9f5e4a;
+        }
+
+        blockquote {
+            margin: 0;
+            color: #3f3330;
+            font-size: 1.05rem;
+            line-height: 1.95;
+        }
+
+        blockquote p {
+            margin: 0;
+            text-indent: 1.5em;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 24px 18px 42px;
+            }
+
+            .hero img {
+                border-radius: 22px;
+            }
+
+            .info-panel,
+            .analysis-block,
+            .summary {
+                padding: 24px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .info-table td:first-child {
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="painting-frame">
+                <img src="遊春圖.png" alt="遊春圖 版畫作品展示圖">
+            </div>
+            <div>
+                <h1 class="hero-title">遊春圖</h1>
+                <p class="hero-subtitle">作者：夏荊山 / 版畫</p>
+            </div>
+        </section>
+
+        <section class="info-panel" aria-labelledby="info-heading">
+            <h2 id="info-heading">作品資訊</h2>
+            <table class="info-table">
+                <tr>
+                    <td>作品名：</td>
+                    <td>遊春圖</td>
+                </tr>
+                <tr>
+                    <td>物件類型：</td>
+                    <td>繪畫</td>
+                </tr>
+                <tr>
+                    <td>作者：</td>
+                    <td>夏荊山</td>
+                </tr>
+                <tr>
+                    <td>媒體形式：</td>
+                    <td>版畫</td>
+                </tr>
+                <tr>
+                    <td>尺寸(cm)：</td>
+                    <td>194 x 60</td>
+                </tr>
+                <tr>
+                    <td>創作年代：</td>
+                    <td>1977</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="analysis" aria-labelledby="analysis-heading">
+            <h2 id="analysis-heading">深度解析</h2>
+
+            <article class="analysis-block" aria-labelledby="people-label">
+                <span id="people-label" class="tag">權貴與平民</span>
+                <p>本畫作描繪了帝王出巡春遊的情境，身著黃袍的帝王與平民百姓共同關注著眼前的鬥雞遊戲。畫面中權貴與平民的人數對比雖懸殊，但人物表情皆閒適自在，呈現出「國泰民安」的祥和氣氛。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="environment-label">
+                <span id="environment-label" class="tag">環境</span>
+                <p>畫中景物的線條與環境相互襯托，而孩童生動的肢體語言，更為畫面增添了強勁的生命力。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="brushwork-label">
+                <span id="brushwork-label" class="tag">筆法</span>
+                <p>畫中的背景建築運用了「界畫」技法，而巨石則採用「淺絳山水」描繪，並在赭石烘染上略施綠色，呈現素雅清麗之感，與茂密重彩的枝葉相映成趣。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="philosophy-label">
+                <span id="philosophy-label" class="tag">哲理與態度體現</span>
+                <p>夏老師透過這幅畫展現了他對人間的溫潤關懷。他將「真、善、美」的理念具像化在太平盛世的描繪中，打破了階級的隔閡，並試圖喚起社會和諧與大眾同理心。</p>
+                <p>而夏老師將每一次的勾勒與渲染都視為一場踏實的修行，即使面對時代變遷，他依然忠於傳統文化，展現出了「不動如山」的定力。</p>
+                <p>人、建築與自然和諧共存的畫面，深刻呼應了夏老師「萬物交感」的哲理。夏老師期望觀畫者能一同走入這個充滿生機的春日情境，看著那些閒適的人物與盎然的自然，便能無形中「放下一切」世俗的煩憂，並獲得心靈上的清淨與精神享受。</p>
+                <p>夏老師希望透過這幅充滿生命力的作品，為觀者提供一個心靈的避風港。藉由藝術的傳播，將對太平盛世的期盼及對大眾的祝福融入畫中，引導人們從生活的苦痛與壓力中獲得精神上的舒緩，而這正是他實踐「利他」精神與無私奉獻的具體展現。</p>
+            </article>
+        </section>
+
+        <section class="summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">簡言</h2>
+            <blockquote>
+                <p>在《遊春圖》中，夏老師不僅揮灑了純熟的筆墨，更將他對社會和諧的期盼、對傳統的堅守，以及那份溫暖的入世情懷，化作了春日裡最安定人心的一道風景。</p>
+            </blockquote>
+        </section>
+    </main>
+</body>
+</html>
